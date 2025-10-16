@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio — Beyoncé Giselle Knowles-Carter</title>
+  <meta name="author" content="Ana Laura / Portfólio Beyoncé" />
+  <meta name="description" content="Portfólio detalhado dedicado à carreira, obras e legado de Beyoncé." />
+  <style>
+    :root{
+      --accent:#ffd700;
+      --dark:#0a0a0a;
+      --muted:#c0c0c0;
+      --card:#1a1a1a;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins', sans-serif;margin:0;background:linear-gradient(180deg,#000000 0%,#1a1a1a 100%);color:#fdfdfd;line-height:1.6;overflow-x:hidden;position:relative;min-height:100vh}
+
+    /* Fundo com partículas */
+    #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden}
+    .particle{position:absolute;width:6px;height:6px;background:var(--accent);border-radius:50%;opacity:0.8;animation:float 12s linear infinite}
+    @keyframes float{from{transform:translateY(100vh) scale(0.5)}to{transform:translateY(-10vh) scale(1.2)}}
+
+    header{position:relative;text-align:center;color:#fff;overflow:hidden}
+    header img.hero{width:100%;max-height:520px;object-fit:cover;filter:brightness(0.7);animation:zoomHero 20s infinite alternate ease-in-out}
+    @keyframes zoomHero {from{transform:scale(1)}to{transform:scale(1.1)}}
+
+    header .overlay{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.3)}
+    header h1{font-size:38px;margin:0;color:var(--accent);text-shadow:0 0 8px rgba(255,215,0,0.8);animation:glow 2s infinite alternate}
+    @keyframes glow{from{text-shadow:0 0 8px rgba(255,215,0,0.8)}to{text-shadow:0 0 20px rgba(255,215,0,1),0 0 30px rgba(255,255,255,0.9)}}
+
+    header .subtitle{font-size:16px;color:#fff;margin-top:8px;text-shadow:0 0 5px #000;opacity:0;animation:fadeIn 3s ease forwards;animation-delay:1s}
+    @keyframes fadeIn{to{opacity:1}}
+
+    nav{margin-top:18px;opacity:0;animation:fadeIn 2s ease forwards;animation-delay:2s}
+    nav a{color:#fff;text-decoration:none;margin:0 12px;font-size:15px;position:relative;transition:color .3s}
+    nav a::after{content:"";position:absolute;width:0;height:2px;bottom:-4px;left:0;background:var(--accent);transition:0.3s}
+    nav a:hover{color:var(--accent)}
+    nav a:hover::after{width:100%}
+
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .card{background:rgba(255,255,255,0.05);padding:20px;border-radius:14px;box-shadow:0 0 10px rgba(255,215,0,0.2);transition:transform .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 0 20px rgba(255,215,0,0.5)}
+
+    .profile{display:flex;gap:16px}
+    .avatar{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#fff);display:flex;align-items:center;justify-content:center;font-size:32px;color:#000;font-weight:800;box-shadow:0 0 12px rgba(255,215,0,0.7);animation:pulse 3s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+    .meta h2{margin:0;font-size:22px;color:var(--accent)}
+    .meta p{margin:6px 0;color:var(--muted)}
+
+    section h3{margin-top:0;color:var(--accent);text-shadow:0 0 6px rgba(255,215,0,0.6)}
+
+    .badge{background:rgba(255,215,0,0.15);padding:6px 12px;border-radius:999px;font-size:13px;color:var(--accent);border:1px solid rgba(255,215,0,0.3);display:inline-block;animation:shine 4s linear infinite;background:linear-gradient(90deg,rgba(255,215,0,0.15) 25%,rgba(255,215,0,0.5) 50%,rgba(255,215,0,0.15) 75%);background-size:200%}
+    @keyframes shine{0%{background-position:-200px 0}100%{background-position:200px 0}}
+
+    .timeline{border-left:2px solid var(--accent);padding-left:18px;margin-top:12px;position:relative}
+    .event{margin-bottom:18px;opacity:0;transform:translateX(-30px);animation:slideIn 1s forwards}
+    .event:nth-child(1){animation-delay:0.2s}
+    .event:nth-child(2){animation-delay:0.4s}
+    .event:nth-child(3){animation-delay:0.6s}
+    .event:nth-child(4){animation-delay:0.8s}
+    .event:nth-child(5){animation-delay:1s}
+    .event:nth-child(6){animation-delay:1.2s}
+    @keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+
+    .albums,.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .album,.award{background:rgba(0,0,0,0.4);padding:12px;border-radius:10px;box-shadow:0 0 8px rgba(255,215,0,0.15);transition:transform .3s}
+    .album:hover,.award:hover{transform:scale(1.05)}
+
+    ul.clean{list-style:none;padding:0;margin:0}
+    ul.clean li{margin-bottom:10px}
+
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+    footer{margin:36px auto;max-width:1100px;padding:16px;color:var(--muted);font-size:13px;text-align:center}
+    .cta{background:var(--accent);color:#000;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;box-shadow:0 0 8px rgba(255,215,0,0.6);transition:.3s}
+    .cta:hover{background:#fff;color:#000;transform:scale(1.05)}
+  </style>
+</head>
+<body>
+  <!-- Partículas douradas -->
+  <div id="particles"></div>
+  <script>
+    const container=document.getElementById('particles');
+    for(let i=0;i<50;i++){
+      const p=document.createElement('div');
+      p.className='particle';
+      p.style.left=Math.random()*100+'%';
+      p.style.animationDuration=(8+Math.random()*8)+'s';
+      p.style.opacity=Math.random();
+      p.style.width=p.style.height=(Math.random()*4+2)+'px';
+      container.appendChild(p);
+    }
+  </script>
+
+  <header>
+    <img src="https://www.billboard.com/wp-content/uploads/2022/06/beyonce-I-Am...-Sasha-Fierce-album-art-billboard-1240.jpg?w=600" alt="Beyoncé" class="hero">
+    <div class="overlay">
+      <h1>Beyoncé Giselle Knowles-Carter</h1>
+      <div class="subtitle">Queen B • Cantora • Compositora • Produtora • Atriz • Empresária • Ativista</div>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#carreira">Carreira</a>
+        <a href="#discografia">Discografia</a>
+        <a href="#premios">Prêmios</a>
+        <a href="#filmografia">Filmografia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div>
+        <section id="sobre" class="card">
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">B</div>
+            <div class="meta">
+              <h2>Beyoncé Giselle Knowles-Carter</h2>
+              <p class="muted">Nascida em 4 de setembro de 1981 — Houston, Texas, EUA</p>
+              <div class="badges" style="margin-top:8px">
+                <span class="badge">Vocal: Soprano</span>
+                <span class="badge">Gêneros: R&B • Pop • Soul • Hip-Hop • Gospel • Dance</span>
+                <span class="badge">Ativa: 1997 — presente</span>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:16px">Beyoncé iniciou sua carreira ainda criança em competições locais de canto e dança. Alcançou fama mundial como vocalista do grupo <em>Destiny's Child</em>, consolidando depois uma carreira solo de enorme impacto cultural, artístico e comercial.</p>
+        </section>
+
+        <section id="carreira" class="card" style="margin-top:18px">
+          <h3>Carreira e destaques</h3>
+          <div class="timeline">
+            <div class="event">
+              <time>1997–2002</time>
+              <p>Sucesso com Destiny's Child — álbuns e singles como "Say My Name" e "Survivor".</p>
+            </div>
+            <div class="event">
+              <time>2003</time>
+              <p>Lançamento do álbum solo <em>Dangerously in Love</em>, com "Crazy in Love".</p>
+            </div>
+            <div class="event">
+              <time>2013</time>
+              <p>Lançamento surpresa do álbum visual <em>Beyoncé</em>.</p>
+            </div>
+            <div class="event">
+              <time>2016</time>
+              <p><em>Lemonade</em> — projeto audiovisual revolucionário.</p>
+            </div>
+            <div class="event">
+              <time>2018</time>
+              <p>Performance histórica no Coachella ("Beychella").</p>
+            </div>
+            <div class="event">
+              <time>2022</time>
+              <p>Lançamento de <em>Renaissance</em>, celebrando a cultura ballroom.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="discografia" class="card" style="margin-top:18px">
+          <h3>Discografia</h3>
+          <div class="albums">
+            <div class="album"><strong>Dangerously in Love</strong><br><small>2003</small></div>
+            <div class="album"><strong>B’Day</strong><br><small>2006</small></div>
+            <div class="album"><strong>I Am... Sasha Fierce</strong><br><small>2008</small></div>
+            <div class="album"><strong>4</strong><br><small>2011</small></div>
+            <div class="album"><strong>Beyoncé</strong><br><small>2013</small></div>
+            <div class="album"><strong>Lemonade</strong><br><small>2016</small></div>
+            <div class="album"><strong>Renaissance</strong><br><small>2022</small></div>
+          </div>
+        </section>
+
+        <section id="premios" class="card" style="margin-top:18px">
+          <h3>Prêmios e Recordes</h3>
+          <div class="awards">
+            <div class="award"><strong>Grammy Awards</strong><p>32 vitórias (recorde histórico até 2023).</p></div>
+            <div class="award"><strong>Billboard & MTV</strong><p>Diversos prêmios por hits e videoclipes icônicos.</p></div>
+            <div class="award"><strong>Recordes</strong><p>Primeira artista a estrear seis álbuns seguidos em #1 na Billboard 200.</p></div>
+          </div>
+        </section>
+
+        <section id="filmografia" class="card" style="margin-top:18px">
+          <h3>Filmografia</h3>
+          <ul class="clean">
+            <li><strong>Austin Powers in Goldmember</strong> (2002)</li>
+            <li><strong>Dreamgirls</strong> (2006)</li>
+            <li><strong>Obsessed</strong> (2009)</li>
+            <li><strong>The Lion King</strong> (2019)</li>
+            <li><strong>Lemonade</strong> (2016)</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Resumo Rápido</h3>
+          <p><strong>Nome:</strong> Beyoncé Giselle Knowles-Carter</p>
+          <p><strong>Nascimento:</strong> 4 set 1981</p>
+          <p><strong>Profissões:</strong> Cantora, compositora, atriz, produtora</p>
+          <p><strong>Grammy Awards:</strong> 32</p>
+        </div>
+      </aside>
+    </div>
+
+   
+
+
+
+  
+  <iframe width="100%" height="360" src="https://www.youtube.com/watch?v=ViwtNLUqkMY&pp=ygUHYmV5b25jZQ%3D" title="Beyoncé - Crazy in Love" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px;"></iframe>
+</section>
+
+
+<section id="discografia" class="card" style="margin-top:18px">
+  <h3>Discografia Interativa</h3>
+
+
+
+
+
+  <!-- Player do álbum -->
+  <div class="player" style="text-align:center;margin-bottom:20px;">
+    <img id="album-cover" src="https://upload.wikimedia.org/wikipedia/en/3/33/Beyonce_-_Dangerously_in_Love.png" alt="Capa do álbum" style="width:200px;border-radius:10px;margin-bottom:10px;">
+    <div>
+      <iframe id="album-player" width="320" height="180" src="https://www.youtube.com/embed/VbfpW0pbvaU" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Lista de álbuns clicáveis -->
+  <div class="albums-interactive" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/3/33/Beyonce_-_Dangerously_in_Love.png','https://www.youtube.com/embed/VbfpW0pbvaU')" style="cursor:pointer;text-align:center;">
+      <img src="https://upload.wikimedia.org/wikipedia/pt/2/2f/Beyonc%C3%A9_-_Dangerously_in_Love.jpg" alt="Dangerously in Love" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">Dangerously in Love (2003)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/9/9b/Beyonce_-_B%27Day.png','https://www.youtube.com/embed/ViwtNLUqkMY')" style="cursor:pointer;text-align:center;">
+      <img src="https://akamai.sscdn.co/uploadfile/letras/albuns/9/1/a/2/18921679319111.jpg" alt="B'Day" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">B’Day (2006)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://www.youtube.com/watch?v=bnVUHWCynig')" style="cursor:pointer;text-align:center;">
+      <img src="https://i.scdn.co/image/ab67616d0000b2735d6f15a6eb7ee0a74b20fca1" alt="I Am... Sasha Fierce" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">I Am... Sasha Fierce (2008)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/e/e4/Beyonce_-_4.png','https://www.youtube.com/embed/1Z2fB6kZL7s')" style="cursor:pointer;text-align:center;">
+      <img src="https://m.media-amazon.com/images/I/71WqJdErEJL.jpg" alt="4" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">4 (2011)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/3/3d/Beyonce_-_Beyonce.png','https://www.youtube.com/watch?v=-togExfqjzI&list=PL2JYMAfTvVKuougek1wFRjgh94ut2XnI4')" style="cursor:pointer;text-align:center;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Beyonc%C3%A9_-_Beyonc%C3%A9.svg" alt="Beyoncé" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">Beyoncé (2013)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/0/0b/Beyonce_-_Lemonade.png','https://www.youtube.com/embed/PeonBmeFR8o')" style="cursor:pointer;text-align:center;">
+      <img src="https://upload.wikimedia.org/wikipedia/pt/1/1a/Capa_de_Lemonade_de_Beyonc%C3%A9.jpg" alt="Lemonade" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">Lemonade (2016)</p>
+    </div>
+    <div class="album" onclick="playAlbum('https://upload.wikimedia.org/wikipedia/en/f/f0/Beyonce_-_Renaissance.png','https://www.youtube.com/embed/6kAMvF7kvlA')" style="cursor:pointer;text-align:center;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD_Xux-1c1AGaeCApOsEt_dXQARYdkg4rAO97rDTaV7iMocaXhOK2YQVi533ckqv1JVug&usqp=CAU" alt="Renaissance" style="width:120px;border-radius:8px;">
+      <p style="font-size:14px;margin-top:6px;">Renaissance (2022)</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function playAlbum(cover, video) {
+    document.getElementById('album-cover').src = cover;
+    document.getElementById('album-player').src = video;
+  }
+</script>
+
+  
+<footer>
+      © Portfólio Beyoncé — Site ilustrativo criado para fins de estudo.
+    </footer>
+  </main>
+
+</body>
+</html>
